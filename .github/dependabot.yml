@@ -1,6 +1,6 @@
 # Dependabot opens dependency-update PRs, each gated by the `ci` workflow before
 # it can merge. Updates are grouped per ecosystem (one PR each) on a weekly
-# cadence to keep the noise down.
+# cadence to keep the noise down. Version update PRs are temporarily paused.
 version: 2
 updates:
   # Flutter app (Dart pub).
@@ -8,7 +8,7 @@ updates:
     directory: /app
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     groups:
       app:
         patterns: ['*']
@@ -18,7 +18,7 @@ updates:
     directory: /core
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     groups:
       core:
         patterns: ['*']
@@ -28,7 +28,7 @@ updates:
     directory: /backend
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     groups:
       backend:
         patterns: ['*']
@@ -38,7 +38,7 @@ updates:
     directory: /backend
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     groups:
       containers:
         patterns: ['*']
@@ -48,6 +48,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0
     groups:
       actions:
         patterns: ['*']
